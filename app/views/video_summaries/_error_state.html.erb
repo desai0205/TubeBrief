@@ -1,0 +1,7 @@
+<div class="rounded-2xl border border-red-500/30 bg-red-500/5 p-8 space-y-4">
+  <h2 class="text-lg font-semibold text-red-200">Summary could not be generated</h2>
+  <p class="text-slate-300"><%= video_summary.error_message.presence || "An unexpected error occurred." %></p>
+  <div class="pt-2">
+    <%= link_to "Try another video", root_path, class: "inline-flex rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-500 transition" %>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<% content_for :title, "TubeBrief — YouTube Video Summaries" %>
+
+<div class="space-y-12">
+  <section class="text-center space-y-4">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
+      Summarize any <span class="text-red-500">YouTube</span> video
+    </h1>
+    <p class="mx-auto max-w-2xl text-lg text-slate-400">
+      Paste a URL and get an AI-generated summary with key takeaways, important topics, and action items.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-2xl">
+    <%= render "shared/url_form", video_summary: @video_summary %>
+  </section>
+
+  <section class="space-y-6">
+  <div class="flex items-center justify-between">
+      <h2 class="text-xl font-semibold">Recent Summaries</h2>
+      <%= link_to "View all", video_summaries_path, class: "text-sm text-red-400 hover:text-red-300 transition" %>
+    </div>
+
+    <% if @recent_summaries.any? %>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <% @recent_summaries.each do |summary| %>
+          <%= render "video_summaries/summary_card", video_summary: summary %>
+        <% end %>
+      </div>
+    <% else %>
+      <%= render "shared/empty_state",
+          title: "No summaries yet",
+          description: "Paste your first YouTube URL above to get started." %>
+    <% end %>
+  </section>
+</div>

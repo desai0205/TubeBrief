@@ -1,0 +1,24 @@
+<% content_for :title, "History — TubeBrief" %>
+
+<div class="space-y-8">
+  <div class="space-y-2">
+    <%= link_to "← Home", root_path, class: "text-sm text-slate-400 hover:text-white transition" %>
+    <h1 class="text-3xl font-bold">Summary History</h1>
+    <p class="text-slate-400">All your past video summaries in one place.</p>
+  </div>
+
+  <% if @video_summaries.any? %>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <% @video_summaries.each do |summary| %>
+        <%= render "video_summaries/summary_card", video_summary: summary %>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render "shared/empty_state",
+        title: "No history yet",
+        description: "Summaries you generate will appear here." %>
+    <div class="text-center pt-4">
+      <%= link_to "Summarize a video", root_path, class: "inline-flex rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-500 transition" %>
+    </div>
+  <% end %>
+</div>

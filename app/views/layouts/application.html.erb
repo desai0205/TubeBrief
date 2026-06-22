@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html class="h-full">
+  <head>
+    <title><%= content_for(:title) || "TubeBrief" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="TubeBrief">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-full bg-slate-950 text-slate-100 antialiased">
+    <nav class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+        <%= link_to root_path, class: "flex items-center gap-2 group" do %>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-red-600 text-sm font-bold shadow-lg shadow-red-900/30 group-hover:bg-red-500 transition">TB</span>
+          <span class="text-lg font-semibold tracking-tight">TubeBrief</span>
+        <% end %>
+        <%= link_to "History", video_summaries_path, class: "text-sm font-medium text-slate-300 hover:text-white transition" %>
+      </div>
+    </nav>
+
+    <% if notice.present? %>
+      <div class="mx-auto max-w-5xl px-4 pt-4 sm:px-6">
+        <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+          <%= notice %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if alert.present? %>
+      <div class="mx-auto max-w-5xl px-4 pt-4 sm:px-6">
+        <div class="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          <%= alert %>
+        </div>
+      </div>
+    <% end %>
+
+    <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <%= yield %>
+    </main>
+
+    <footer class="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
+      <p>TubeBrief — AI-powered YouTube video summaries</p>
+    </footer>
+  </body>
+</html>

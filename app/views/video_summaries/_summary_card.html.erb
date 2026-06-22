@@ -1,0 +1,19 @@
+<%= link_to video_summary_path(video_summary), class: "group block rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden hover:border-slate-700 hover:bg-slate-900 transition" do %>
+  <div class="aspect-video w-full overflow-hidden bg-slate-800">
+    <img src="<%= video_summary.thumbnail_url %>" alt="" class="h-full w-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+  </div>
+  <div class="p-4 space-y-2">
+    <div class="flex items-start justify-between gap-2">
+      <h3 class="font-medium text-slate-100 line-clamp-2 group-hover:text-white">
+        <%= video_summary.title.presence || "Processing…" %>
+      </h3>
+      <span class="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset <%= status_badge_classes(video_summary.status) %>">
+        <%= status_label(video_summary.status) %>
+      </span>
+    </div>
+    <% if video_summary.short_summary.present? %>
+      <p class="text-sm text-slate-400 line-clamp-2"><%= video_summary.short_summary %></p>
+    <% end %>
+    <p class="text-xs text-slate-500"><%= format_summary_date(video_summary.created_at) %></p>
+  </div>
+<% end %>

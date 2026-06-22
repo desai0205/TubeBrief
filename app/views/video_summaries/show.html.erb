@@ -1,0 +1,5 @@
+<%= turbo_stream_from @video_summary %>
+
+<div id="<%= dom_id(@video_summary) %>">
+  <%= render "video_summaries/video_summary", video_summary: @video_summary %>
+</div>

@@ -1,0 +1,26 @@
+<div class="space-y-8" data-controller="summary-status" data-summary-status-url-value="<%= video_summary_path(video_summary, format: :json) %>" data-summary-status-polling-value="<%= video_summary.in_progress? %>">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div class="space-y-2">
+      <%= link_to "← Back", root_path, class: "text-sm text-slate-400 hover:text-white transition" %>
+      <h1 class="text-2xl font-bold sm:text-3xl">
+        <%= video_summary.title.presence || "YouTube Video Summary" %>
+      </h1>
+      <div class="flex flex-wrap items-center gap-3 text-sm text-slate-400">
+        <span class="rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset <%= status_badge_classes(video_summary.status) %>">
+          <%= status_label(video_summary.status) %>
+        </span>
+        <span><%= format_summary_date(video_summary.created_at) %></span>
+        <%= link_to "Watch on YouTube", video_summary.youtube_watch_url, target: "_blank", rel: "noopener", class: "text-red-400 hover:text-red-300 transition" %>
+      </div>
+    </div>
+    <img src="<%= video_summary.thumbnail_url %>" alt="" class="w-full sm:w-48 rounded-xl border border-slate-800 shadow-lg" loading="lazy">
+  </div>
+
+  <% if video_summary.in_progress? %>
+    <%= render "video_summaries/loading_state" %>
+  <% elsif video_summary.failed? %>
+    <%= render "video_summaries/error_state", video_summary: video_summary %>
+  <% else %>
+    <%= render "video_summaries/summary_content", video_summary: video_summary %>
+  <% end %>
+</div>

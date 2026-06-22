@@ -1,0 +1,16 @@
+<%= form_with model: video_summary, url: video_summaries_path, class: "space-y-4", data: { turbo: false } do |f| %>
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-2 shadow-xl shadow-black/20">
+    <div class="flex flex-col gap-2 sm:flex-row">
+      <%= f.url_field :youtube_url,
+          placeholder: "https://www.youtube.com/watch?v=...",
+          required: true,
+          autofocus: true,
+          class: "flex-1 rounded-xl border-0 bg-slate-950 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500/50" %>
+      <%= f.submit "Summarize",
+          class: "cursor-pointer rounded-xl bg-red-600 px-6 py-3 font-semibold text-white shadow-lg shadow-red-900/30 hover:bg-red-500 transition disabled:opacity-50 disabled:cursor-not-allowed" %>
+    </div>
+  </div>
+  <p class="text-center text-xs text-slate-500">
+    Supports youtube.com, youtu.be, shorts, and embed URLs
+  </p>
+<% end %>
